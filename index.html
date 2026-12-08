@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NoQs Scan &amp; Order - Digital QR menu with Veg and Non-Veg Indian and fast-food dishes, cart checkout, and simulated order timeline.">
+  <title>NoQs Scan &amp; Order | Digital Menu</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="NoQs Scan and Order Home">
+        <svg class="brand-mark" width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#48128C"/>
+          <circle cx="16.5" cy="18.5" r="4.2" fill="#FFFFFF"/>
+          <path d="M21 50V28C21 19.5 27.2 14 35 14C42.8 14 49 19.5 49 28V50L41 45V28.5C41 24.5 38.4 21.8 35 21.8C31.6 21.8 29 24.5 29 28.5V45Z" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-text">
+          <strong>NoQs Scan &amp; Order</strong>
+          <small>Digital Menu &amp; Table Ordering</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#offers">Offers</a></li>
+          <li><a class="nav-link" href="#menu">Digital Menu</a></li>
+          <li><a class="nav-link" href="#order-tracking">Track Your Order</a></li>
+          <li>
+            <button type="button" class="table-pill" id="qr-open-btn" aria-haspopup="dialog" aria-controls="qr-modal">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <path d="M14 14h3v3h-3zm4 4h3v3h-3zm-4 2h2m4-6h1"></path>
+              </svg>
+              <span id="header-table-label">Table #12</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="cart-trigger"
+          id="cart-open-btn"
+          aria-label="Open Your Cart"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-label">Your Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-controls="primary-nav"
+          aria-expanded="false"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            NoQs Scan &amp; Order - <span id="hero-table-label">Table #12</span>
+          </p>
+          <h1 id="hero-title">Scan, Browse Items &amp; Order Without Waiting.</h1>
+          <p class="hero-subtitle">
+            Explore our Digital Menu featuring Veg and Non-Veg Indian classics, pizzas, burgers, street food, desserts, and beverages. Add dishes to Your Cart and follow your order timeline from your table.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">Browse Items</a>
+            <button type="button" class="btn btn-secondary" id="hero-qr-btn">View Table QR</button>
+            <a class="btn btn-ghost" href="#order-tracking">Track Your Order</a>
+          </div>
+          <ul class="hero-highlights" aria-label="Service highlights">
+            <li><strong>Veg &amp; Non-Veg</strong><span>32 Curated Dishes</span></li>
+            <li><strong>5-20 min</strong><span>Fresh Prep Times</span></li>
+            <li><strong>Zero Queue</strong><span>Table QR Ordering</span></li>
+          </ul>
+        </div>
+
+        <figure class="hero-media">
+          <svg
+            class="hero-noqs-graphic"
+            viewBox="0 0 480 360"
+            role="img"
+            aria-label="NoQs Scan and Order official QR table ordering graphic"
+          >
+            <defs>
+              <linearGradient id="heroBgGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#350B6B"/>
+                <stop offset="55%" stop-color="#48128C"/>
+                <stop offset="100%" stop-color="#6B28C4"/>
+              </linearGradient>
+              <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="135%">
+                <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1A0636" flood-opacity="0.34"/>
+              </filter>
+            </defs>
+
+            <rect width="480" height="360" fill="url(#heroBgGrad)"/>
+            <circle cx="72" cy="70" r="88" fill="#FFFFFF" fill-opacity="0.06"/>
+            <circle cx="420" cy="290" r="105" fill="#FFFFFF" fill-opacity="0.06"/>
+
+            <!-- Table-side Scan Card -->
+            <rect x="136" y="22" width="208" height="232" rx="22" fill="#FFFFFF" filter="url(#cardShadow)"/>
+            <rect x="176" y="34" width="128" height="22" rx="11" fill="#F3ECFA"/>
+            <text x="240" y="49" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#48128C" letter-spacing="0.8">NOQS DIGITAL</text>
+
+            <!-- Official NoQs Purple Dotted QR -->
+            <g transform="translate(170, 64)">
+              <rect width="140" height="140" rx="12" fill="#FAF7FE"/>
+              <rect x="10" y="10" width="32" height="32" rx="8" stroke="#48128C" stroke-width="5" fill="none"/>
+              <rect x="19" y="19" width="14" height="14" rx="3" fill="#48128C"/>
+              <rect x="98" y="10" width="32" height="32" rx="8" stroke="#48128C" stroke-width="5" fill="none"/>
+              <rect x="107" y="19" width="14" height="14" rx="3" fill="#48128C"/>
+              <rect x="10" y="98" width="32" height="32" rx="8" stroke="#48128C" stroke-width="5" fill="none"/>
+              <rect x="19" y="107" width="14" height="14" rx="3" fill="#48128C"/>
+              <g fill="#48128C">
+                <circle cx="54" cy="14" r="2.6"/><circle cx="64" cy="14" r="2.6"/><circle cx="80" cy="14" r="2.6"/><circle cx="88" cy="14" r="2.6"/>
+                <circle cx="54" cy="24" r="2.6"/><circle cx="72" cy="24" r="2.6"/><circle cx="88" cy="24" r="2.6"/>
+                <circle cx="64" cy="34" r="2.6"/><circle cx="72" cy="34" r="2.6"/><circle cx="80" cy="34" r="2.6"/>
+                <circle cx="54" cy="44" r="2.6"/><circle cx="72" cy="44" r="2.6"/><circle cx="88" cy="44" r="2.6"/>
+                <circle cx="14" cy="54" r="2.6"/><circle cx="24" cy="54" r="2.6"/><circle cx="44" cy="54" r="2.6"/><circle cx="100" cy="54" r="2.6"/><circle cx="118" cy="54" r="2.6"/><circle cx="126" cy="54" r="2.6"/>
+                <circle cx="14" cy="64" r="2.6"/><circle cx="34" cy="64" r="2.6"/><circle cx="48" cy="64" r="2.6"/><circle cx="94" cy="64" r="2.6"/><circle cx="110" cy="64" r="2.6"/>
+                <circle cx="24" cy="74" r="2.6"/><circle cx="44" cy="74" r="2.6"/><circle cx="100" cy="74" r="2.6"/><circle cx="118" cy="74" r="2.6"/><circle cx="126" cy="74" r="2.6"/>
+                <circle cx="14" cy="84" r="2.6"/><circle cx="34" cy="84" r="2.6"/><circle cx="48" cy="84" r="2.6"/><circle cx="94" cy="84" r="2.6"/><circle cx="110" cy="84" r="2.6"/><circle cx="126" cy="84" r="2.6"/>
+                <circle cx="54" cy="100" r="2.6"/><circle cx="72" cy="100" r="2.6"/><circle cx="88" cy="100" r="2.6"/><circle cx="100" cy="100" r="2.6"/><circle cx="118" cy="100" r="2.6"/>
+                <circle cx="64" cy="110" r="2.6"/><circle cx="80" cy="110" r="2.6"/><circle cx="94" cy="110" r="2.6"/><circle cx="110" cy="110" r="2.6"/><circle cx="126" cy="110" r="2.6"/>
+                <circle cx="54" cy="120" r="2.6"/><circle cx="72" cy="120" r="2.6"/><circle cx="88" cy="120" r="2.6"/><circle cx="100" cy="120" r="2.6"/><circle cx="118" cy="120" r="2.6"/>
+                <circle cx="64" cy="128" r="2.6"/><circle cx="80" cy="128" r="2.6"/><circle cx="100" cy="128" r="2.6"/><circle cx="126" cy="128" r="2.6"/>
+              </g>
+              <circle cx="58" cy="61" r="3" fill="#48128C"/>
+              <path d="M61 82V67C61 61.5 65.2 58 70.5 58C75.8 58 80 61.5 80 67V82L74.5 78.8V67.5C74.5 64.8 72.8 63 70.5 63C68.2 63 66.5 64.8 66.5 67.5V78.8Z" fill="#48128C"/>
+            </g>
+
+            <text x="240" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#181424">SCAN &amp; ORDER</text>
+            <text x="240" y="241" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#534D66">Instant Table Digital Menu</text>
+          </svg>
+          <figcaption class="hero-floating-card">
+            <div class="floating-badge-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+                <rect width="64" height="64" rx="16" fill="#48128C"/>
+                <circle cx="16.5" cy="18.5" r="4.2" fill="#FFFFFF"/>
+                <path d="M21 50V28C21 19.5 27.2 14 35 14C42.8 14 49 19.5 49 28V50L41 45V28.5C41 24.5 38.4 21.8 35 21.8C31.6 21.8 29 24.5 29 28.5V45Z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Indian &amp; Fast-Food Favorites</strong>
+              <span>Save 20% on orders above ₹300 with code <b>NOQS20</b></span>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="offers" class="offers-section" aria-labelledby="offers-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="section-kicker">Table-Side Deals</p>
+            <h2 id="offers-title">Promotional Offers &amp; Featured Picks</h2>
+          </div>
+          <p class="section-lead">Tap a promo code to apply instant INR savings in Your Cart.</p>
+        </header>
+
+        <div class="offers-grid">
+          <article class="offer-card offer-card-primary reveal">
+            <div class="offer-meta">
+              <span class="offer-tag">Save 20%</span>
+              <h3>20% Off Orders Above ₹300</h3>
+              <p>Valid across Indian mains, pizzas, burgers, starters, and desserts.</p>
+            </div>
+            <div class="offer-action">
+              <code class="promo-pill">NOQS20</code>
+              <button type="button" class="btn-offer" data-promo="NOQS20">Apply Code</button>
+            </div>
+          </article>
+
+          <article class="offer-card reveal">
+            <div class="offer-meta">
+              <span class="offer-tag">Combo Offer</span>
+              <h3>Flat ₹50 Off on 3+ Items</h3>
+              <p>Combine any three dishes or drinks and save ₹50 at checkout.</p>
+            </div>
+            <div class="offer-action">
+              <code class="promo-pill">COMBO50</code>
+              <button type="button" class="btn-offer" data-promo="COMBO50">Apply Code</button>
+            </div>
+          </article>
+
+          <article class="offer-card reveal">
+            <div class="offer-meta">
+              <span class="offer-tag">Popular Picks</span>
+              <h3>Featured Favorites</h3>
+              <p>Browse our top-rated Veg and Non-Veg dishes loved by guests.</p>
+            </div>
+            <div class="offer-action">
+              <span class="promo-pill">★ 4.8+ Rated</span>
+              <button type="button" class="btn-offer" id="show-featured-btn">View Featured</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu-section" aria-labelledby="menu-title">
+      <div class="container">
+        <header class="menu-header">
+          <div>
+            <p class="section-kicker">Browse Items</p>
+            <h2 id="menu-title">Digital Menu</h2>
+          </div>
+          <p id="menu-status" class="menu-count" aria-live="polite">Showing 32 dishes</p>
+        </header>
+
+        <div class="menu-controls">
+          <div class="search-diet-row">
+            <div class="search-field">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label class="sr-only" for="menu-search">Search dishes by name or ingredient</label>
+              <input
+                type="search"
+                id="menu-search"
+                placeholder="Search paneer, chicken, dosa, pizza, burger, chai..."
+                autocomplete="off"
+              >
+              <button type="button" id="search-clear-btn" class="search-clear" aria-label="Clear search" hidden>×</button>
+            </div>
+
+            <div class="diet-filter-bar" role="group" aria-label="Dietary preference filters">
+              <button type="button" class="diet-btn is-active" data-diet="all" aria-pressed="true">All</button>
+              <button type="button" class="diet-btn" data-diet="veg" aria-pressed="false">
+                <span class="veg-mark" aria-hidden="true"><span class="veg-dot"></span></span>
+                Veg
+              </button>
+              <button type="button" class="diet-btn" data-diet="non-veg" aria-pressed="false">
+                <span class="nonveg-mark" aria-hidden="true"><span class="nonveg-dot"></span></span>
+                Non-Veg
+              </button>
+            </div>
+          </div>
+
+          <nav class="filter-bar" aria-label="Food category filters">
+            <button type="button" class="filter-btn is-active" data-category="all" aria-pressed="true">All Categories</button>
+            <button type="button" class="filter-btn" data-category="featured" aria-pressed="false">Featured</button>
+            <button type="button" class="filter-btn" data-category="north-indian" aria-pressed="false">North Indian</button>
+            <button type="button" class="filter-btn" data-category="south-indian" aria-pressed="false">South Indian</button>
+            <button type="button" class="filter-btn" data-category="pizza" aria-pressed="false">Pizza</button>
+            <button type="button" class="filter-btn" data-category="burgers-sandwiches" aria-pressed="false">Burgers &amp; Sandwiches</button>
+            <button type="button" class="filter-btn" data-category="street-food" aria-pressed="false">Street Food &amp; Snacks</button>
+            <button type="button" class="filter-btn" data-category="starters" aria-pressed="false">Starters</button>
+            <button type="button" class="filter-btn" data-category="desserts" aria-pressed="false">Desserts</button>
+            <button type="button" class="filter-btn" data-category="beverages" aria-pressed="false">Beverages</button>
+          </nav>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <!-- 1. North Indian -->
+          <article class="product-card reveal" data-id="paneer-butter-masala" data-category="north-indian" data-diet="veg" data-featured="true" data-name="Paneer Butter Masala" data-price="220">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_Butter_Masala_%26_Naan.jpg?width=800" alt="Paneer Butter Masala simmered in rich creamy tomato and butter gravy" loading="lazy">
+              <figcaption class="card-badge card-badge-featured">Bestseller</figcaption>
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">North Indian</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">15 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Paneer Butter Masala</h3>
+              <p class="card-desc">Soft cottage cheese cubes simmered in velvety tomato-cashew gravy finished with butter and kasuri methi.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="220">₹220</data>
+                <button type="button" class="btn-add" aria-label="Add Paneer Butter Masala to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="dal-makhani" data-category="north-indian" data-diet="veg" data-featured="true" data-name="Dal Makhani" data-price="190">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dal_Makhani.jpg?width=800" alt="Slow cooked black lentils Dal Makhani garnished with fresh cream" loading="lazy">
+              <figcaption class="card-badge card-badge-featured">Popular</figcaption>
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">North Indian</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.8 out of 5">★ 4.8</span>
+                  <span class="card-prep">16 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Dal Makhani</h3>
+              <p class="card-desc">Whole black urad lentils slow-simmered overnight with aromatic spices, butter, and a swirl of cream.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="190">₹190</data>
+                <button type="button" class="btn-add" aria-label="Add Dal Makhani to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="chicken-butter-masala" data-category="north-indian" data-diet="non-veg" data-featured="true" data-name="Chicken Butter Masala" data-price="260">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Butter_Chicken.jpg?width=800" alt="Chicken Butter Masala cooked in spiced creamy tomato makhani gravy" loading="lazy">
+              <figcaption class="card-badge card-badge-featured">Chef's Pick</figcaption>
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="nonveg-mark" aria-label="Non-Vegetarian" title="Non-Veg"><span class="nonveg-dot"></span></span>
+                  <span class="card-category">North Indian</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">18 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Chicken Butter Masala</h3>
+              <p class="card-desc">Tandoor-roasted boneless chicken simmered in rich creamy tomato makhani gravy with butter and fenugreek.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="260">₹260</data>
+                <button type="button" class="btn-add" aria-label="Add Chicken Butter Masala to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="chicken-biryani" data-category="north-indian" data-diet="non-veg" data-featured="true" data-name="Chicken Biryani" data-price="240">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Biryani.jpg?width=800" alt="Aromatic Chicken Biryani with long-grain basmati rice, fried onions, and raita" loading="lazy">
+              <figcaption class="card-badge card-badge-featured">Bestseller</figcaption>
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="nonveg-mark" aria-label="Non-Vegetarian" title="Non-Veg"><span class="nonveg-dot"></span></span>
+                  <span class="card-category">North Indian</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">20 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Chicken Biryani</h3>
+              <p class="card-desc">Fragrant dum-cooked basmati rice layered with marinated spiced chicken, saffron, mint, and cooling raita.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="240">₹240</data>
+                <button type="button" class="btn-add" aria-label="Add Chicken Biryani to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- 2. South Indian -->
+          <article class="product-card reveal" data-id="masala-dosa" data-category="south-indian" data-diet="veg" data-featured="true" data-name="Masala Dosa" data-price="120">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Masala_Dosa_2023.jpg?width=800" alt="Golden crispy Masala Dosa served with coconut chutney and hot sambar" loading="lazy">
+              <figcaption class="card-badge card-badge-featured">Featured</figcaption>
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">South Indian</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">12 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Masala Dosa</h3>
+              <p class="card-desc">Crisp fermented rice-lentil crepe stuffed with tempered potato masala, served with sambar and chutneys.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="120">₹120</data>
+                <button type="button" class="btn-add" aria-label="Add Masala Dosa to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="idli-sambar" data-category="south-indian" data-diet="veg" data-featured="false" data-name="Idli Sambar" data-price="70">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Idli_Sambar.JPG?width=800" alt="Steamed fluffy Idli cakes served alongside hot lentil Sambar and coconut chutney" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">South Indian</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.8 out of 5">★ 4.8</span>
+                  <span class="card-prep">9 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Idli Sambar</h3>
+              <p class="card-desc">Three fluffy steamed rice cakes served with tangy drumstick sambar and fresh coconut-ginger chutney.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="70">₹70</data>
+                <button type="button" class="btn-add" aria-label="Add Idli Sambar to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="medu-vada" data-category="south-indian" data-diet="veg" data-featured="false" data-name="Medu Vada" data-price="60">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Medu_Vada.JPG?width=800" alt="Crispy golden Medu Vada lentil doughnuts served with chutney and sambar" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">South Indian</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.7 out of 5">★ 4.7</span>
+                  <span class="card-prep">10 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Medu Vada</h3>
+              <p class="card-desc">Two crispy urad dal fritters spiced with curry leaves and peppercorns, served with sambar and coconut chutney.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="60">₹60</data>
+                <button type="button" class="btn-add" aria-label="Add Medu Vada to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- 3. Pizza -->
+          <article class="product-card reveal" data-id="margherita-pizza" data-category="pizza" data-diet="veg" data-featured="false" data-name="Margherita Pizza" data-price="179">
+            <figure class="card-media">
+              <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=800&q=80" alt="Classic Margherita Pizza topped with melted mozzarella and fresh basil leaves" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Pizza</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.8 out of 5">★ 4.8</span>
+                  <span class="card-prep">14 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Margherita Pizza</h3>
+              <p class="card-desc">Hand-tossed crust layered with tangy Italian tomato sauce, generous mozzarella cheese, and fresh basil.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="179">₹179</data>
+                <button type="button" class="btn-add" aria-label="Add Margherita Pizza to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="paneer-tikka-pizza" data-category="pizza" data-diet="veg" data-featured="true" data-name="Paneer Tikka Pizza" data-price="269">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_Pizza.jpg?width=800" alt="Paneer Tikka Pizza topped with smoky tandoori paneer cubes and red paprika" loading="lazy">
+              <figcaption class="card-badge card-badge-featured">Popular</figcaption>
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Pizza</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">16 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Paneer Tikka Pizza</h3>
+              <p class="card-desc">Smoky tandoori paneer cubes, crisp capsicum, red onions, and spicy makhani sauce under bubbling cheese.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="269">₹269</data>
+                <button type="button" class="btn-add" aria-label="Add Paneer Tikka Pizza to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="chicken-tikka-pizza" data-category="pizza" data-diet="non-veg" data-featured="true" data-name="Chicken Tikka Pizza" data-price="329">
+            <figure class="card-media">
+              <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80" alt="Chicken Tikka Pizza garnished with tandoori chicken pieces and jalapenos" loading="lazy">
+              <figcaption class="card-badge card-badge-featured">Chef's Pick</figcaption>
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="nonveg-mark" aria-label="Non-Vegetarian" title="Non-Veg"><span class="nonveg-dot"></span></span>
+                  <span class="card-category">Pizza</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">18 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Chicken Tikka Pizza</h3>
+              <p class="card-desc">Char-grilled chicken tikka, spicy jalapenos, red onions, and mint-mayo drizzle over melted cheddar.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="329">₹329</data>
+                <button type="button" class="btn-add" aria-label="Add Chicken Tikka Pizza to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- 4. Burgers & Sandwiches -->
+          <article class="product-card reveal" data-id="classic-veg-burger" data-category="burgers-sandwiches" data-diet="veg" data-featured="false" data-name="Classic Veg Burger" data-price="99">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Veggie_burger_flickr_user_bradleyj_creative_commons.jpg?width=800" alt="Classic Veg Burger with crispy vegetable patty, lettuce, tomato, and mayo" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Burgers &amp; Sandwiches</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.7 out of 5">★ 4.7</span>
+                  <span class="card-prep">10 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Classic Veg Burger</h3>
+              <p class="card-desc">Golden herb-spiced aloo-veggie patty layered with crisp lettuce, tomato, onion rings, and creamy mayo.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="99">₹99</data>
+                <button type="button" class="btn-add" aria-label="Add Classic Veg Burger to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="crispy-chicken-burger" data-category="burgers-sandwiches" data-diet="non-veg" data-featured="true" data-name="Crispy Chicken Burger" data-price="159">
+            <figure class="card-media">
+              <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80" alt="Crispy Chicken Burger with crunchy fried chicken fillet, cheese, and iceberg lettuce" loading="lazy">
+              <figcaption class="card-badge card-badge-featured">Bestseller</figcaption>
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="nonveg-mark" aria-label="Non-Vegetarian" title="Non-Veg"><span class="nonveg-dot"></span></span>
+                  <span class="card-category">Burgers &amp; Sandwiches</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">13 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Crispy Chicken Burger</h3>
+              <p class="card-desc">Crunchy buttermilk fried chicken fillet, cheddar cheese, shredded iceberg, and smoky garlic mayo.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="159">₹159</data>
+                <button type="button" class="btn-add" aria-label="Add Crispy Chicken Burger to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="chicken-sandwich" data-category="burgers-sandwiches" data-diet="non-veg" data-featured="false" data-name="Chicken Sandwich" data-price="149">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Club-sandwich.jpg?width=800" alt="Toasted Chicken Sandwich layered with grilled chicken, lettuce, and mayo" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="nonveg-mark" aria-label="Non-Vegetarian" title="Non-Veg"><span class="nonveg-dot"></span></span>
+                  <span class="card-category">Burgers &amp; Sandwiches</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.8 out of 5">★ 4.8</span>
+                  <span class="card-prep">11 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Chicken Sandwich</h3>
+              <p class="card-desc">Triple-layered toasted sandwich stuffed with herb-grilled chicken, crisp cucumber, tomato, and pepper mayo.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="149">₹149</data>
+                <button type="button" class="btn-add" aria-label="Add Chicken Sandwich to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="grilled-veg-sandwich" data-category="burgers-sandwiches" data-diet="veg" data-featured="false" data-name="Grilled Veg Sandwich" data-price="109">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_cheese_sandwich.jpg?width=800" alt="Golden Grilled Veg Sandwich filled with spiced vegetables, cheese, and mint chutney" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Burgers &amp; Sandwiches</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.7 out of 5">★ 4.7</span>
+                  <span class="card-prep">9 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Grilled Veg Sandwich</h3>
+              <p class="card-desc">Buttered jumbo bread grilled golden with capsicum, sweet corn, spiced potato, mint chutney, and cheese.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="109">₹109</data>
+                <button type="button" class="btn-add" aria-label="Add Grilled Veg Sandwich to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- 5. Street Food & Snacks -->
+          <article class="product-card reveal" data-id="pani-puri" data-category="street-food" data-diet="veg" data-featured="false" data-name="Pani Puri" data-price="50">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pani_Puri_.jpg?width=800" alt="Crispy hollow Pani Puri shells served with spiced mint tamarind water" loading="lazy">
+              <figcaption class="card-badge">Street Classic</figcaption>
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Street Food &amp; Snacks</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">6 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Pani Puri</h3>
+              <p class="card-desc">Six crisp semolina puris stuffed with spiced potatoes and chickpeas, served with chilled mint-tamarind pani.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="50">₹50</data>
+                <button type="button" class="btn-add" aria-label="Add Pani Puri to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="pav-bhaji" data-category="street-food" data-diet="veg" data-featured="true" data-name="Pav Bhaji" data-price="110">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pav_Bhaji.jpg?width=800" alt="Mumbai style Pav Bhaji with butter toasted pav buns and spiced vegetable mash" loading="lazy">
+              <figcaption class="card-badge card-badge-featured">Popular</figcaption>
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Street Food &amp; Snacks</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.8 out of 5">★ 4.8</span>
+                  <span class="card-prep">12 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Pav Bhaji</h3>
+              <p class="card-desc">Slow-mashed spiced vegetable bhaji topped with butter, served alongside two toasted pav buns and lime.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="110">₹110</data>
+                <button type="button" class="btn-add" aria-label="Add Pav Bhaji to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="samosa" data-category="street-food" data-diet="veg" data-featured="false" data-name="Samosa" data-price="25">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aloo_samosa.jpg?width=800" alt="Crispy golden Punjabi Aloo Samosa served with tamarind and mint chutneys" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Street Food &amp; Snacks</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.8 out of 5">★ 4.8</span>
+                  <span class="card-prep">7 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Samosa</h3>
+              <p class="card-desc">Flaky golden pastry filled with spiced crushed potatoes, green peas, and roasted coriander seeds.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="25">₹25</data>
+                <button type="button" class="btn-add" aria-label="Add Samosa to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="chicken-momos" data-category="street-food" data-diet="non-veg" data-featured="false" data-name="Chicken Momos" data-price="120">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Momos.jpg?width=800" alt="Steamed Chicken Momos dumplings served with fiery red chili garlic dip" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="nonveg-mark" aria-label="Non-Vegetarian" title="Non-Veg"><span class="nonveg-dot"></span></span>
+                  <span class="card-category">Street Food &amp; Snacks</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">12 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Chicken Momos</h3>
+              <p class="card-desc">Six juicy steamed dumplings packed with ginger-garlic minced chicken, paired with fiery red chutney.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="120">₹120</data>
+                <button type="button" class="btn-add" aria-label="Add Chicken Momos to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="chicken-nuggets" data-category="street-food" data-diet="non-veg" data-featured="false" data-name="Chicken Nuggets" data-price="140">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Nuggets.jpg?width=800" alt="Golden crispy Chicken Nuggets served with tangy dip" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="nonveg-mark" aria-label="Non-Vegetarian" title="Non-Veg"><span class="nonveg-dot"></span></span>
+                  <span class="card-category">Street Food &amp; Snacks</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.8 out of 5">★ 4.8</span>
+                  <span class="card-prep">10 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Chicken Nuggets</h3>
+              <p class="card-desc">Eight tender bite-sized chicken nuggets in a crispy golden crumb coating with honey-mustard dip.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="140">₹140</data>
+                <button type="button" class="btn-add" aria-label="Add Chicken Nuggets to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- 6. Starters -->
+          <article class="product-card reveal" data-id="paneer-tikka" data-category="starters" data-diet="veg" data-featured="true" data-name="Paneer Tikka" data-price="180">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_tikka.jpg?width=800" alt="Char-grilled Paneer Tikka skewers with bell peppers, onions, and mint chutney" loading="lazy">
+              <figcaption class="card-badge card-badge-featured">Starter</figcaption>
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Starters</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">14 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Paneer Tikka</h3>
+              <p class="card-desc">Tandoor-charred cottage cheese cubes marinated in hung curd and ajwain spices with peppers and mint dip.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="180">₹180</data>
+                <button type="button" class="btn-add" aria-label="Add Paneer Tikka to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="hara-bhara-kebab" data-category="starters" data-diet="veg" data-featured="false" data-name="Hara Bhara Kebab" data-price="140">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hara_Bhara_Kabab.JPG?width=800" alt="Pan-seared Hara Bhara Kebab spinach and green pea patties topped with cashews" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Starters</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.7 out of 5">★ 4.7</span>
+                  <span class="card-prep">12 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Hara Bhara Kebab</h3>
+              <p class="card-desc">Six wholesome spinach, green pea, and potato patties topped with roasted cashews and mint chutney.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="140">₹140</data>
+                <button type="button" class="btn-add" aria-label="Add Hara Bhara Kebab to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="chicken-tikka" data-category="starters" data-diet="non-veg" data-featured="true" data-name="Chicken Tikka" data-price="220">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Tikka.jpg?width=800" alt="Smoky tandoor-roasted Chicken Tikka skewers served with lemon wedges" loading="lazy">
+              <figcaption class="card-badge card-badge-featured">Chef's Pick</figcaption>
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="nonveg-mark" aria-label="Non-Vegetarian" title="Non-Veg"><span class="nonveg-dot"></span></span>
+                  <span class="card-category">Starters</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">15 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Chicken Tikka</h3>
+              <p class="card-desc">Boneless chicken morsels marinated overnight in Kashmiri chili and yogurt, roasted smoky in the tandoor.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="220">₹220</data>
+                <button type="button" class="btn-add" aria-label="Add Chicken Tikka to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="chicken-lollipop" data-category="starters" data-diet="non-veg" data-featured="false" data-name="Chicken Lollipop" data-price="190">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Lollipop.jpg?width=800" alt="Crispy Indo-Chinese Chicken Lollipop tossed in spicy Schezwan glaze" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="nonveg-mark" aria-label="Non-Vegetarian" title="Non-Veg"><span class="nonveg-dot"></span></span>
+                  <span class="card-category">Starters</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.8 out of 5">★ 4.8</span>
+                  <span class="card-prep">14 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Chicken Lollipop</h3>
+              <p class="card-desc">Six crispy fried chicken drumettes tossed in tangy garlic-chili sauce with fresh scallions.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="190">₹190</data>
+                <button type="button" class="btn-add" aria-label="Add Chicken Lollipop to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- 7. Desserts -->
+          <article class="product-card reveal" data-id="gulab-jamun" data-category="desserts" data-diet="veg" data-featured="false" data-name="Gulab Jamun" data-price="60">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gulab_Jamun.jpg?width=800" alt="Warm golden Gulab Jamun milk dumplings soaked in cardamom rose sugar syrup" loading="lazy">
+              <figcaption class="card-badge">Warm Sweet</figcaption>
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Desserts</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">6 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Gulab Jamun</h3>
+              <p class="card-desc">Two melt-in-the-mouth khoya dumplings soaked in warm rosewater and green cardamom syrup.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="60">₹60</data>
+                <button type="button" class="btn-add" aria-label="Add Gulab Jamun to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="rasmalai" data-category="desserts" data-diet="veg" data-featured="true" data-name="Rasmalai" data-price="90">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rasmalai.jpg?width=800" alt="Chilled Rasmalai cottage cheese patties soaked in saffron pistachio milk" loading="lazy">
+              <figcaption class="card-badge card-badge-featured">Popular</figcaption>
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Desserts</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">5 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Rasmalai</h3>
+              <p class="card-desc">Two delicate chenna patties chilled in saffron-infused sweetened rabri and topped with slivered pistachios.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="90">₹90</data>
+                <button type="button" class="btn-add" aria-label="Add Rasmalai to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="brownie" data-category="desserts" data-diet="veg" data-featured="false" data-name="Brownie" data-price="110">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chocolatebrownie.JPG?width=800" alt="Rich fudgy chocolate Brownie square with crisp crackly top" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Desserts</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.8 out of 5">★ 4.8</span>
+                  <span class="card-prep">7 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Brownie</h3>
+              <p class="card-desc">Warm eggless Belgian dark chocolate fudge brownie drizzled with silky hot chocolate sauce.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="110">₹110</data>
+                <button type="button" class="btn-add" aria-label="Add Brownie to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="ice-cream" data-category="desserts" data-diet="veg" data-featured="false" data-name="Ice Cream" data-price="80">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ice_cream_.jpg?width=800" alt="Creamy twin scoops of gourmet Ice Cream garnished with wafer" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Desserts</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.8 out of 5">★ 4.8</span>
+                  <span class="card-prep">4 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Ice Cream</h3>
+              <p class="card-desc">Two chilled scoops of rich vanilla bean and Belgian chocolate ice cream served with roasted nuts.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="80">₹80</data>
+                <button type="button" class="btn-add" aria-label="Add Ice Cream to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- 8. Beverages -->
+          <article class="product-card reveal" data-id="mango-lassi" data-category="beverages" data-diet="veg" data-featured="false" data-name="Mango Lassi" data-price="90">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mango_Lassi_.jpg?width=800" alt="Chilled creamy Mango Lassi yogurt drink topped with crushed pistachios" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Beverages</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">5 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Mango Lassi</h3>
+              <p class="card-desc">Thick Alphonso mango pulp churned with chilled curd, cardamom hint, and crushed pistachios.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="90">₹90</data>
+                <button type="button" class="btn-add" aria-label="Add Mango Lassi to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="masala-chai" data-category="beverages" data-diet="veg" data-featured="false" data-name="Masala Chai" data-price="30">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Masala_Chai.JPG?width=800" alt="Hot brewed Indian Masala Chai infused with ginger, cardamom, and spices" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Beverages</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.9 out of 5">★ 4.9</span>
+                  <span class="card-prep">5 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Masala Chai</h3>
+              <p class="card-desc">Assam tea leaves simmered with fresh crushed ginger, green cardamom, cloves, and creamy milk.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="30">₹30</data>
+                <button type="button" class="btn-add" aria-label="Add Masala Chai to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="cold-coffee" data-category="beverages" data-diet="veg" data-featured="false" data-name="Cold Coffee" data-price="100">
+            <figure class="card-media">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cold_coffee.jpg?width=800" alt="Frothy chilled Cold Coffee blended with espresso, milk, and cocoa drizzle" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Beverages</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.8 out of 5">★ 4.8</span>
+                  <span class="card-prep">5 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Cold Coffee</h3>
+              <p class="card-desc">Rich roasted coffee blended smooth with chilled milk, ice cream scoop, and dark chocolate drizzle.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="100">₹100</data>
+                <button type="button" class="btn-add" aria-label="Add Cold Coffee to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="fresh-lime-soda" data-category="beverages" data-diet="veg" data-featured="false" data-name="Fresh Lime Soda" data-price="60">
+            <figure class="card-media">
+              <img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&w=800&q=80" alt="Sparkling Fresh Lime Soda garnished with lemon wheels, mint, and ice" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Beverages</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.8 out of 5">★ 4.8</span>
+                  <span class="card-prep">4 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Fresh Lime Soda</h3>
+              <p class="card-desc">Zesty hand-squeezed lime topped with chilled sparkling soda, black salt, and fresh mint leaves.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="60">₹60</data>
+                <button type="button" class="btn-add" aria-label="Add Fresh Lime Soda to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-id="soft-drinks" data-category="beverages" data-diet="veg" data-featured="false" data-name="Soft Drinks" data-price="40">
+            <figure class="card-media">
+              <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80" alt="Chilled aerated Soft Drinks poured over crystal ice cubes" loading="lazy">
+            </figure>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-category-wrap">
+                  <span class="veg-mark" aria-label="Vegetarian" title="Veg"><span class="veg-dot"></span></span>
+                  <span class="card-category">Beverages</span>
+                </span>
+                <span class="card-specs">
+                  <span class="card-rating" aria-label="Rated 4.7 out of 5">★ 4.7</span>
+                  <span class="card-prep">3 min</span>
+                </span>
+              </div>
+              <h3 class="card-title">Soft Drinks</h3>
+              <p class="card-desc">Ice-cold sparkling cola or lemon-lime refreshment served chilled with fresh ice and lemon slice.</p>
+              <footer class="card-footer">
+                <data class="card-price" value="40">₹40</data>
+                <button type="button" class="btn-add" aria-label="Add Soft Drinks to cart">Add to Cart</button>
+              </footer>
+            </div>
+          </article>
+        </div>
+
+        <div class="menu-empty" id="menu-empty" hidden>
+          <p>No dishes matched your search, dietary preference, or selected category.</p>
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn">Show All Dishes</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="order-tracking" class="tracking-section" aria-labelledby="tracking-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="section-kicker">Simulated Frontend Preview</p>
+            <h2 id="tracking-title">Track Your Order</h2>
+          </div>
+          <p class="section-lead">Interactive frontend simulation of order stages from placement to table service.</p>
+        </header>
+
+        <article class="tracking-card" aria-live="polite">
+          <header class="tracking-header">
+            <div class="tracking-order-meta">
+              <span class="order-id-badge" id="track-order-id">Sample Order #NQ-4821</span>
+              <span class="tracking-table-info" id="track-table-meta">Table #12 - Dine-In - Simulated Demo Preview</span>
+            </div>
+            <div class="tracking-status-actions">
+              <span class="live-status-pill" id="track-status-pill">Preparing</span>
+              <button type="button" class="btn-step-demo" id="advance-stage-btn">Simulate Next Stage</button>
+            </div>
+          </header>
+
+          <ol class="progress-steps" id="progress-steps" aria-label="Order progress timeline">
+            <li class="progress-step is-completed" data-step="0">
+              <span class="step-dot" aria-hidden="true">✓</span>
+              <div class="step-info">
+                <strong>Order Placed</strong>
+                <span>Submitted from table</span>
+              </div>
+            </li>
+            <li class="progress-step is-completed" data-step="1">
+              <span class="step-dot" aria-hidden="true">✓</span>
+              <div class="step-info">
+                <strong>Confirmed</strong>
+                <span>Accepted for preparation</span>
+              </div>
+            </li>
+            <li class="progress-step is-active" data-step="2">
+              <span class="step-dot" aria-hidden="true">3</span>
+              <div class="step-info">
+                <strong>Preparing</strong>
+                <span>Cooking fresh items</span>
+              </div>
+            </li>
+            <li class="progress-step" data-step="3">
+              <span class="step-dot" aria-hidden="true">4</span>
+              <div class="step-info">
+                <strong>Ready</strong>
+                <span>Packed for table service</span>
+              </div>
+            </li>
+            <li class="progress-step" data-step="4">
+              <span class="step-dot" aria-hidden="true">5</span>
+              <div class="step-info">
+                <strong>Served</strong>
+                <span>Delivered to Table #12</span>
+              </div>
+            </li>
+          </ol>
+
+          <footer class="tracking-summary">
+            <div>
+              <p class="tracking-summary-label">Order Summary</p>
+              <p class="tracking-items-text" id="track-items-summary">
+                1x Paneer Butter Masala, 1x Masala Chai (Sample preview - place an order from Your Cart to simulate)
+              </p>
+            </div>
+            <p class="tracking-total-text" id="track-total-summary">Total: ₹262.50</p>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand-col">
+        <a class="footer-logo-link" href="#top" aria-label="NoQs Scan and Order Home">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="16.5" cy="18.5" r="4.5" fill="#FFFFFF"/>
+            <path d="M21 50V28C21 19.5 27.2 14 35 14C42.8 14 49 19.5 49 28V50L41 45V28.5C41 24.5 38.4 21.8 35 21.8C31.6 21.8 29 24.5 29 28.5V45Z" fill="#FFFFFF"/>
+          </svg>
+          <span class="footer-wordmark">NoQs</span>
+        </a>
+        <p class="footer-tagline">Scan &amp; Order Digital Dining</p>
+      </div>
+
+      <nav class="footer-nav-grid" aria-label="Footer navigation">
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#menu">Digital Menu</a></li>
+            <li><a href="#order-tracking">Track Your Order</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="#offers">About NoQs</a></li>
+            <li><a href="#menu">Browse Items</a></li>
+            <li><a href="#order-tracking">Order Status</a></li>
+            <li><a href="#top">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact us</h3>
+          <ul class="footer-contact-list">
+            <li><a href="tel:+918779001624">+91 87790 01624</a></li>
+            <li><a href="mailto:info@noqs.in">info@noqs.in</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="footer-legal-links">Disclaimer - Privacy Policy - Cookie Policy - Terms and Conditions</p>
+        <p class="footer-copyright">© NoQs Digital Pvt Ltd, 2026. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+
+  <aside
+    id="cart-drawer"
+    class="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-title"
+    hidden
+  >
+    <header class="cart-header">
+      <div>
+        <h2 id="cart-title">Your Cart</h2>
+        <p class="cart-table-note"><span id="drawer-table-label">Table #12</span> - NoQs Scan &amp; Order</p>
+      </div>
+      <button type="button" class="icon-close-btn" id="cart-close-btn" aria-label="Close Your Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="cart-body">
+      <ul class="cart-items" id="cart-items" aria-label="Selected dishes"></ul>
+
+      <p class="cart-empty" id="cart-empty">
+        Your Cart is empty. Browse Items from the Digital Menu to begin your order.
+      </p>
+
+      <section class="order-confirmation" id="order-confirmation" hidden aria-live="polite">
+        <div class="confirm-badge" aria-hidden="true">✓</div>
+        <h3>Order Placed (Simulated)</h3>
+        <p id="confirm-message">Your simulated order #NQ-1042 has been logged for Table #12.</p>
+        <p class="confirm-subnote">Demo preview: Status updates are simulated locally on the frontend.</p>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-primary" id="view-tracker-btn">Track Your Order</button>
+          <button type="button" class="btn btn-secondary" id="new-order-btn">Browse Items</button>
+        </div>
+      </section>
+
+      <section class="checkout-section" id="checkout-section" hidden aria-label="Checkout details">
+        <div class="promo-box">
+          <label for="promo-input">Promo Code</label>
+          <div class="promo-input-row">
+            <input type="text" id="promo-input" placeholder="Try NOQS20 or COMBO50" autocomplete="off">
+            <button type="button" class="btn-apply-promo" id="apply-promo-btn">Apply</button>
+          </div>
+          <p class="promo-feedback" id="promo-feedback" aria-live="polite"></p>
+        </div>
+
+        <form class="checkout-form" id="checkout-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customer-name">Guest Name</label>
+              <input type="text" id="customer-name" placeholder="e.g., Aarav" maxlength="40">
+            </div>
+            <div class="form-group">
+              <label for="dining-mode">Dining Option</label>
+              <select id="dining-mode">
+                <option value="Dine-In">Dine-In (Table)</option>
+                <option value="Counter Pickup">Counter Pickup</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="kitchen-notes">Special Instructions (Optional)</label>
+            <input type="text" id="kitchen-notes" placeholder="Medium spice, extra lemon..." maxlength="100">
+          </div>
+
+          <fieldset class="payment-fieldset">
+            <legend>Payment Preference (Simulated Demo)</legend>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="UPI / QR (Demo)" checked>
+                <span>UPI / QR</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="Card (Demo)">
+                <span>Card</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="Pay at Counter">
+                <span>Counter</span>
+              </label>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+    </div>
+
+    <footer class="cart-footer" id="cart-footer" hidden>
+      <dl class="cart-totals">
+        <div class="total-row">
+          <dt>Item Subtotal</dt>
+          <dd id="cart-subtotal">₹0</dd>
+        </div>
+        <div class="total-row total-discount" id="discount-row" hidden>
+          <dt>Promo Discount</dt>
+          <dd id="cart-discount">-₹0</dd>
+        </div>
+        <div class="total-row">
+          <dt>GST (5%)</dt>
+          <dd id="cart-tax">₹0</dd>
+        </div>
+        <div class="total-row total-grand">
+          <dt>Grand Total</dt>
+          <dd id="cart-total">₹0</dd>
+        </div>
+      </dl>
+      <div class="cart-footer-actions">
+        <button type="button" class="btn btn-secondary" id="cart-clear-btn">Clear</button>
+        <button type="button" class="btn btn-primary" id="place-order-btn">Place Order</button>
+      </div>
+    </footer>
+  </aside>
+
+  <div class="modal-backdrop" id="qr-backdrop" hidden></div>
+
+  <section
+    id="qr-modal"
+    class="qr-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qr-modal-title"
+    hidden
+  >
+    <header class="qr-modal-header">
+      <div>
+        <h2 id="qr-modal-title">NoQs Table QR Code</h2>
+        <p>Scan at your table to open the Digital Menu.</p>
+      </div>
+      <button type="button" class="icon-close-btn" id="qr-close-btn" aria-label="Close QR code dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="qr-code-frame">
+      <svg class="noqs-qr-svg" viewBox="0 0 200 200" width="180" height="180" aria-label="NoQs Scan and Order Table QR Code">
+        <rect width="200" height="200" rx="16" fill="#FFFFFF"/>
+        <rect x="16" y="16" width="44" height="44" rx="11" stroke="#48128C" stroke-width="7" fill="none"/>
+        <rect x="28" y="28" width="20" height="20" rx="4" fill="#48128C"/>
+        <rect x="140" y="16" width="44" height="44" rx="11" stroke="#48128C" stroke-width="7" fill="none"/>
+        <rect x="152" y="28" width="20" height="20" rx="4" fill="#48128C"/>
+        <rect x="16" y="140" width="44" height="44" rx="11" stroke="#48128C" stroke-width="7" fill="none"/>
+        <rect x="28" y="152" width="20" height="20" rx="4" fill="#48128C"/>
+        <g fill="#48128C">
+          <circle cx="76" cy="20" r="3.5"/><circle cx="88" cy="20" r="3.5"/><circle cx="112" cy="20" r="3.5"/><circle cx="124" cy="20" r="3.5"/>
+          <circle cx="76" cy="32" r="3.5"/><circle cx="100" cy="32" r="3.5"/><circle cx="124" cy="32" r="3.5"/>
+          <circle cx="88" cy="44" r="3.5"/><circle cx="100" cy="44" r="3.5"/><circle cx="112" cy="44" r="3.5"/>
+          <circle cx="76" cy="56" r="3.5"/><circle cx="100" cy="56" r="3.5"/><circle cx="124" cy="56" r="3.5"/>
+          <circle cx="20" cy="76" r="3.5"/><circle cx="32" cy="76" r="3.5"/><circle cx="56" cy="76" r="3.5"/><circle cx="144" cy="76" r="3.5"/><circle cx="168" cy="76" r="3.5"/><circle cx="180" cy="76" r="3.5"/>
+          <circle cx="20" cy="88" r="3.5"/><circle cx="44" cy="88" r="3.5"/><circle cx="68" cy="88" r="3.5"/><circle cx="132" cy="88" r="3.5"/><circle cx="156" cy="88" r="3.5"/>
+          <circle cx="32" cy="100" r="3.5"/><circle cx="56" cy="100" r="3.5"/><circle cx="144" cy="100" r="3.5"/><circle cx="168" cy="100" r="3.5"/><circle cx="180" cy="100" r="3.5"/>
+          <circle cx="20" cy="112" r="3.5"/><circle cx="44" cy="112" r="3.5"/><circle cx="68" cy="112" r="3.5"/><circle cx="132" cy="112" r="3.5"/><circle cx="156" cy="112" r="3.5"/><circle cx="180" cy="112" r="3.5"/>
+          <circle cx="32" cy="124" r="3.5"/><circle cx="56" cy="124" r="3.5"/><circle cx="144" cy="124" r="3.5"/><circle cx="168" cy="124" r="3.5"/>
+          <circle cx="76" cy="144" r="3.5"/><circle cx="100" cy="144" r="3.5"/><circle cx="124" cy="144" r="3.5"/><circle cx="144" cy="144" r="3.5"/><circle cx="168" cy="144" r="3.5"/>
+          <circle cx="88" cy="156" r="3.5"/><circle cx="112" cy="156" r="3.5"/><circle cx="132" cy="156" r="3.5"/><circle cx="156" cy="156" r="3.5"/><circle cx="180" cy="156" r="3.5"/>
+          <circle cx="76" cy="168" r="3.5"/><circle cx="100" cy="168" r="3.5"/><circle cx="124" cy="168" r="3.5"/><circle cx="144" cy="168" r="3.5"/><circle cx="168" cy="168" r="3.5"/>
+          <circle cx="88" cy="180" r="3.5"/><circle cx="112" cy="180" r="3.5"/><circle cx="144" cy="180" r="3.5"/><circle cx="180" cy="180" r="3.5"/>
+        </g>
+        <circle cx="84" cy="87" r="4" fill="#48128C"/>
+        <path d="M88 117V96C88 88 94 83 101.5 83C109 83 115 88 115 96V117L107.5 112.5V96.5C107.5 92.8 105 90.2 101.5 90.2C98 90.2 95.5 92.8 95.5 96.5V112.5Z" fill="#48128C"/>
+      </svg>
+    </div>
+
+    <div class="qr-table-selector">
+      <p class="qr-table-prompt">Select or simulate scanned table:</p>
+      <div class="qr-table-buttons">
+        <button type="button" class="table-choice-btn" data-table="Table #04">Table #04</button>
+        <button type="button" class="table-choice-btn is-selected" data-table="Table #12">Table #12</button>
+        <button type="button" class="table-choice-btn" data-table="Table #18">Table #18</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary qr-scan-confirm" id="qr-confirm-btn">Start Ordering for <span id="qr-selected-table">Table #12</span></button>
+  </section>
+
+  <p id="toast-region" class="toast" role="status" aria-live="polite" aria-atomic="true"></p>
+</body>
+</html>
